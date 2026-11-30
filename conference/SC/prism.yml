@@ -1,0 +1,18 @@
+- title: PRISM
+  description: Workshop on Attack Provenance, Reasoning, and Investigation for Security in the Monitored Environment
+  sub: SC
+  rank:
+    ccf: N
+    core: N
+    thcpl: N
+  dblp: ''
+  confs:
+    - year: 2027
+      id: prism27
+      link: https://www.ndss-symposium.org/ndss2027/submissions/cfp-prism/
+      timeline:
+        - deadline: '2027-01-08 23:59:59'
+          comment: Paper and tutorial submission deadline
+      timezone: AoE
+      date: March 22, 2027
+      place: Seoul, South Korea
