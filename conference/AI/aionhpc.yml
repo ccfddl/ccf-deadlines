@@ -1,0 +1,18 @@
+- title: AIonHPC
+  description: AI on HPC: Performance Engineering, Challenges and Opportunities
+  sub: AI
+  rank:
+    ccf: N
+    core: N
+    thcpl: N
+  dblp: -
+  confs:
+    - year: 2027
+      id: aionhpc27
+      link: https://ai-on-hpc.github.io/sca27/
+      timeline:
+        - deadline: '2027-12-08 23:59:59'
+          comment: 'firm'
+      timezone: UTC-8
+      date: March 1-4, 2027
+      place: Singapore, Singapore
