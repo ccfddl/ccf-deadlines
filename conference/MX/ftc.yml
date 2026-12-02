@@ -1,0 +1,20 @@
+- title: FTC
+  description: Future Technologies Conference
+  sub: MX
+  rank:
+    ccf: N
+  dblp: ftc
+  confs:
+    - year: 2027
+      id: ftc27
+      link: https://saiconference.com/FTC
+      timeline:
+        - deadline: '2026-12-15 23:59:59'
+          decision_deadline: '2027-01-15 23:59:59'
+          comment: 'Round 1'
+        - deadline: '2027-01-15 23:59:59'
+          decision_deadline: '2027-02-15 23:59:59'
+          comment: 'Round 2'
+      timezone: AoE
+      date: October 14-15, 2027
+      place: Nice, France
