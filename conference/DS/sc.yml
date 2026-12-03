@@ -61,3 +61,14 @@
       timezone: AoE
       date: November 16-20, 2026
       place: McCormick Place, Chicago, Illinois, USA
+    - year: 2027
+      id: sc27
+      link: https://sc27.supercomputing.org/
+      timeline:
+        - abstract_deadline: '2027-03-25 23:59:59'
+          deadline: '2027-04-01 23:59:59'
+          rebuttal_deadline: '2027-06-03 23:59:59'
+          decision_deadline: '2027-07-01 23:59:59'
+      timezone: AoE
+      date: November 14-19, 2027
+      place: Denver, Colorado, USA
