@@ -1,0 +1,49 @@
+- title: DSC
+  description: IEEE International Conference on Data Science in Cyberspace
+  sub: DB
+  rank:
+    ccf: N
+    core: N
+    thcpl: N
+  dblp: dsc
+  confs:
+    - year: 2023
+      id: dsc23
+      link: https://dsc.pcl.ac.cn/2023
+      timeline:
+        # https://dsc.pcl.ac.cn/2023/importantdates.html
+        - deadline: '2023-06-25 23:59:59'
+          decision_deadline: '2023-07-25 23:59:59'
+      timezone: AoE
+      date: August 18-20, 2023
+      place: Hefei, China
+    - year: 2024
+      id: dsc24
+      link: https://dsc.pcl.ac.cn/2024/
+      timeline:
+        # https://dsc.pcl.ac.cn/2024/importantdates.html
+        - deadline: '2024-06-10 23:59:59'
+          decision_deadline: '2024-07-01 23:59:59'
+      timezone: AoE
+      date: August 23-26, 2024
+      place: Jinan, China
+    - year: 2025
+      id: dsc25
+      link: https://dsc.pcl.ac.cn/2025/
+      timeline:
+        # https://dsc.pcl.ac.cn/2025/importantdates.html
+        - deadline: '2025-06-20 23:59:59'
+          decision_deadline: '2025-07-20 23:59:59'
+      timezone: AoE
+      date: August 15-17, 2025
+      place: Baoding, China
+    - year: 2026
+      id: dsc26
+      link: https://dsc.pcl.ac.cn/2026/
+      timeline:
+        # https://dsc.pcl.ac.cn/2026/importantdates.html
+        - deadline: '2026-09-05 23:59:59'
+          decision_deadline: '2026-10-12 23:59:59'
+      timezone: AoE
+      date: November 6-8, 2026
+      place: Qingdao, China
