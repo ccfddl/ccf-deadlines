@@ -1,5 +1,5 @@
 - title: CHASE
-  description: IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies
+  description: 'IEEE/ACM Conference on Connected Health: Applications, Systems and Engineering Technologies'
   sub: MX
   rank:
     ccf: N
@@ -15,7 +15,7 @@
         - deadline: '2021-07-16 23:59:59'
           decision_deadline: '2021-09-26 23:59:59'
       timezone: AoE
-      date: December 16-18, 2021
+      date: December 16-17, 2021
       place: Washington D.C., USA
     - year: 2022
       id: chase22
@@ -52,7 +52,7 @@
       link: https://conferences.computer.org/chase2025/
       timeline:
         # https://conferences.computer.org/chase2025/call_for_paper.html
-        - deadline: '2025-01-06 23:59:59'
+        - deadline: '2025-01-07 16:59:59'
           decision_deadline: '2025-02-17 23:59:59'
       timezone: AoE
       date: June 24-26, 2025
