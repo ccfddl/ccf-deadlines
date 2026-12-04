@@ -65,10 +65,12 @@
       id: miccai27
       link: https://conferences.miccai.org/2027/en/
       timeline:
-        - abstract_deadline: 'TBD'
-          deadline: 'TBD'
-      timezone: UTC-8
-      date: September 26 - October 1, 2027
+        - abstract_deadline: '2027-02-11 23:59:59'
+          deadline: '2027-02-25 23:59:59'
+          rebuttal_deadline: '2027-05-13 23:59:59'
+          decision_deadline: '2027-06-11 23:59:59'
+      timezone: PT
+      date: September 28-30, 2027
       place: Auckland, New Zealand
     - year: 2028
       id: miccai28
