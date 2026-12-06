@@ -445,6 +445,7 @@ mod tests {
             abstract_deadline: None,
             deadline: String::new(),
             deadline_type: 1,
+            next_submission: None,
             comment: None,
             timezone: "UTC".to_string(),
             date: String::new(),

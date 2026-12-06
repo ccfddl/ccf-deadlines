@@ -95,6 +95,7 @@ pub struct ConfItem {
     pub abstract_deadline: Option<String>,
     pub deadline: String,
     pub deadline_type: i32,
+    pub next_submission: Option<(i32, String)>,
     pub comment: Option<String>,
     pub timezone: String,
     pub date: String,
