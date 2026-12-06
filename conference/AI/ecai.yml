@@ -57,9 +57,11 @@
       id: ecai27
       link: https://ecai2027.org/
       timeline:
-        - deadline: '2027-04-14 23:59:59'
-          rebuttal_deadline: '2027-06-18 23:59:59'
-          decision_deadline: '2027-07-15 23:59:59'
+        - abstract_deadline: '2027-04-26 23:59:59'
+          deadline: '2027-04-30 23:59:59'
+          rebuttal_deadline: '2027-06-30 23:59:59'
+          decision_deadline: '2027-07-16 23:59:59'
+          comment: 'Main track; phase 1 notification June 11; author response June 26-30.'
       timezone: AoE
       date: October 4-7, 2027
       place: Athens, Greece
