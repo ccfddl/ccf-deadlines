@@ -77,7 +77,14 @@
       id: fast28
       link: https://www.usenix.org/conference/fast28
       timeline:
-        - deadline: TBD
+        - deadline: '2027-03-16 23:59:59'
+          rebuttal_deadline: '2027-05-19 23:59:59'
+          decision_deadline: '2027-06-03 23:59:59'
+          comment: 'Spring deadline; USENIX preliminary CFP'
+        - deadline: '2027-09-07 23:59:59'
+          rebuttal_deadline: '2027-11-17 23:59:59'
+          decision_deadline: '2027-12-07 23:59:59'
+          comment: 'Fall deadline; USENIX preliminary CFP'
       timezone: AoE
       date: February 28-March 1, 2028
       place: Seattle, WA, USA
