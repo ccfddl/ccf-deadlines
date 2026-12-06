@@ -1076,6 +1076,7 @@ pub fn ShowTable(
                                                 conf.is_like,
                                                 conf.status.clone(),
                                                 conf.deadline.clone(),
+                                                conf.deadline_type,
                                                 selected_timezone.get(),
                                                 base_time.get().map(|value| value.timestamp_millis()),
                                                 submission_only.get(),
@@ -1134,6 +1135,15 @@ pub fn ShowTable(
                                             let timeline_reference = base_time
                                                 .get_untracked()
                                                 .unwrap_or_else(Utc::now);
+                                            let next_submission_label = next_submission(
+                                                &conf,
+                                                timeline_reference,
+                                            ).map(|point| format!(
+                                                "Next submission: {} — {}",
+                                                deadline_summary_label(point.r#type),
+                                                point.timepoint.format("%b %-d, %Y"),
+                                            ));
+                                            let next_submission_card = next_submission_label.clone();
                                             let estimated_deadline_display = conf
                                                 .estimated_deadlines
                                                 .iter()
@@ -1416,6 +1426,9 @@ pub fn ShowTable(
                                                                                                 &deadline_date,
                                                                                                 &deadline_timezone,
                                                                                             )}</small>
+                                                                                            {next_submission_card.map(|label| view! {
+                                                                                                <b class="conference-card-next-submission">{label}</b>
+                                                                                            })}
                                                                                         </span>
                                                                                     }
                                                                                         .into_any()
@@ -1477,6 +1490,7 @@ pub fn ShowTable(
                                                                                             {list_deadline_kind}": "
                                                                                             {list_deadline_display.clone()}
                                                                                         </span>
+                                                                                        {next_submission_label.clone().map(|label| view! { <div>{label}</div> })}
                                                                                     }
                                                                                         .into_any()
                                                                                 }}
@@ -1945,6 +1959,15 @@ fn build_conf_items(
     }
 
     items
+}
+
+fn next_submission(conf: &ConfItem, reference_time: DateTime<Utc>) -> Option<&TimePoint> {
+    if conf.status != "RUN" || conf.deadline_type <= 1 {
+        return None;
+    }
+    conf.ddls
+        .iter()
+        .find(|point| point.r#type <= 1 && point.timepoint > reference_time)
 }
 
 fn favorite_sort_group(status: &str, is_like: bool) -> u8 {
@@ -2546,6 +2569,26 @@ mod historical_deadline_tests {
             let (google, _) = build_calendar_urls(item);
             assert_eq!(google.len(), 4);
             assert!(google.iter().all(|(label, _)| label.contains("Submission")));
+        }
+    }
+
+    #[test]
+    fn next_submission_supplements_an_earlier_non_submission_milestone() {
+        for (reference, only, primary, supplemental) in [
+            ("2027-06-09T10:00:00Z", false, 3, Some((0, 15))),
+            ("2027-06-09T10:00:00Z", true, 0, None),
+            ("2027-06-10T10:00:00Z", false, 0, None),
+            ("2027-06-20T10:00:00Z", false, 2, None),
+            ("2027-07-01T08:00:00Z", false, 3, None),
+        ] {
+            let items = submission_items(submission_fixture(), reference, only);
+            let reference = reference.parse::<DateTime<Utc>>().unwrap();
+            assert_eq!(items[0].deadline_type, primary);
+            assert_eq!(
+                next_submission(&items[0], reference)
+                    .map(|point| (point.r#type, point.timepoint.day())),
+                supplemental,
+            );
         }
     }
 
