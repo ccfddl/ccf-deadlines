@@ -1831,7 +1831,9 @@ fn build_conf_items(
             let next_submission = if deadline_type > 1 {
                 upcoming_deadlines
                     .into_iter()
-                    .filter(|(_, _, kind, _)| *kind <= 1)
+                    .filter(|(_, _, kind, comment)| {
+                        *kind <= 1 && !is_commitment_round(comment.as_deref())
+                    })
                     .min_by_key(|(instant, _, _, _)| *instant)
                     .map(|(_, deadline, kind, _)| (kind, deadline))
             } else {
@@ -1978,6 +1980,12 @@ fn build_conf_items(
     }
 
     items
+}
+
+fn is_commitment_round(comment: Option<&str>) -> bool {
+    comment
+        .and_then(|comment| comment.split(';').next())
+        .is_some_and(|label| label.to_ascii_lowercase().contains("commitment"))
 }
 
 fn favorite_sort_group(status: &str, is_like: bool) -> u8 {
@@ -2597,6 +2605,70 @@ mod historical_deadline_tests {
                     .map(|(kind, deadline)| (*kind, deadline.as_str())),
                 supplemental,
             );
+        }
+    }
+
+    #[test]
+    fn next_submission_omits_naacl_arr_commitment_without_changing_primary() {
+        let mut conference = submission_fixture();
+        let edition = &mut conference.confs[0];
+        edition.timezone = "UTC-12".to_string();
+        edition.timeline = serde_json::from_value(serde_json::json!([
+            {"deadline": "2026-10-12 23:59:59", "rebuttal_deadline": "2026-11-30 23:59:59",
+             "comment": "ARR Submission"},
+            {"deadline": "2026-12-23 23:59:59", "decision_deadline": "2027-02-10 23:59:59",
+             "comment": "NAACL commitment after ARR meta-reviews; reviewed papers only"}
+        ])).unwrap();
+
+        let items = submission_items(conference.clone(), "2026-11-30T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 2);
+        assert_eq!(items[0].deadline, "2026-11-30 23:59:59");
+        assert!(items[0].next_submission.is_none());
+
+        let items = submission_items(conference, "2026-12-01T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 1);
+        assert_eq!(items[0].deadline, "2026-12-23 23:59:59");
+    }
+
+    #[test]
+    fn next_submission_keeps_fast_fall_deadline_during_spring_decision() {
+        let mut conference = submission_fixture();
+        let edition = &mut conference.confs[0];
+        edition.year = 2028;
+        edition.opening = None;
+        edition.timezone = "AoE".to_string();
+        edition.timeline = serde_json::from_value(serde_json::json!([
+            {"deadline": "2027-03-16 23:59:59", "rebuttal_deadline": "2027-05-19 23:59:59",
+             "decision_deadline": "2027-06-03 23:59:59", "comment": "Spring deadline; USENIX preliminary CFP"},
+            {"deadline": "2027-09-07 23:59:59", "rebuttal_deadline": "2027-11-17 23:59:59",
+             "decision_deadline": "2027-12-07 23:59:59", "comment": "Fall deadline; USENIX preliminary CFP"}
+        ])).unwrap();
+
+        let items = submission_items(conference, "2027-05-20T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 3);
+        assert_eq!(items[0].deadline, "2027-06-03 23:59:59");
+        assert_eq!(
+            items[0].next_submission,
+            Some((1, "2027-09-07 23:59:59".to_string())),
+        );
+    }
+
+    #[test]
+    fn commitment_round_matches_labels_but_not_notes_about_other_deadlines() {
+        for comment in [
+            "ARR commitment; reviewed papers only",
+            "Commitment deadline for long research papers reviewed by ARR",
+            "Reviewed-paper commitment, round 1",
+            "Regular papers, ARR commitment",
+            "Conference COMMITMENT for reviewed papers",
+        ] {
+            assert!(is_commitment_round(Some(comment)), "{comment}");
+        }
+        for comment in [
+            "ARR Submission",
+            "Direct submissions; ARR commitment deadline: August 1, 2022, 23:59 UTC-12",
+        ] {
+            assert!(!is_commitment_round(Some(comment)), "{comment}");
         }
     }
 
