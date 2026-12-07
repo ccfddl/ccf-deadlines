@@ -91,6 +91,7 @@
       link: https://2027.aclweb.org/
       timeline:
         - deadline: '2027-01-04 23:59:59'
+          decision_deadline: '2027-05-07 23:59:59'
           comment: 'ARR Submission'
       timezone: UTC-12
       date: August 20-22, 2027
