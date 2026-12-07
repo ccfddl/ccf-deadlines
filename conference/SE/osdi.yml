@@ -67,6 +67,7 @@
       timeline:
         - abstract_deadline: '2026-12-01 22:59:59'
           deadline: '2026-12-08 22:59:59'
+          decision_deadline: '2027-03-17 11:59:59'
       timezone: UTC
       date: July 7-9, 2027
       place: Baltimore, MD, USA
