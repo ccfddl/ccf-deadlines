@@ -1076,6 +1076,7 @@ pub fn ShowTable(
                                                 conf.is_like,
                                                 conf.status.clone(),
                                                 conf.deadline.clone(),
+                                                conf.deadline_type,
                                                 selected_timezone.get(),
                                                 base_time.get().map(|value| value.timestamp_millis()),
                                                 submission_only.get(),
@@ -1122,18 +1123,36 @@ pub fn ShowTable(
                                             let list_timezone = deadline_timezone.clone();
                                             let timezone_selection =
                                                 selected_timezone.get_untracked();
-                                            let display_timezone = time_zone.get_untracked();
                                             let list_deadline_display = format_legacy_deadline_display(
                                                 &list_deadline,
                                                 &list_timezone,
                                                 &timezone_selection,
-                                                &display_timezone,
                                             );
                                             let list_website = conf.link.clone();
                                             let list_timeline = conf.ddls.clone();
                                             let timeline_reference = base_time
                                                 .get_untracked()
                                                 .unwrap_or_else(Utc::now);
+                                            let next_submission = conf.next_submission.as_ref()
+                                                .filter(|_| conf.status == "RUN");
+                                            let next_submission_card = next_submission.map(|(kind, deadline)| {
+                                                format!(
+                                                    "Next submission: {} — {}",
+                                                    deadline_summary_label(*kind),
+                                                    format_deadline_display(deadline, &deadline_timezone),
+                                                )
+                                            });
+                                            let next_submission_list = next_submission.map(|(kind, deadline)| {
+                                                format!(
+                                                    "Next submission: {} — {}",
+                                                    deadline_summary_label(*kind),
+                                                    format_legacy_deadline_display(
+                                                        deadline,
+                                                        &list_timezone,
+                                                        &timezone_selection,
+                                                    ),
+                                                )
+                                            });
                                             let estimated_deadline_display = conf
                                                 .estimated_deadlines
                                                 .iter()
@@ -1416,6 +1435,9 @@ pub fn ShowTable(
                                                                                                 &deadline_date,
                                                                                                 &deadline_timezone,
                                                                                             )}</small>
+                                                                                            {next_submission_card.map(|label| view! {
+                                                                                                <b class="conference-card-next-submission">{label}</b>
+                                                                                            })}
                                                                                         </span>
                                                                                     }
                                                                                         .into_any()
@@ -1477,6 +1499,7 @@ pub fn ShowTable(
                                                                                             {list_deadline_kind}": "
                                                                                             {list_deadline_display.clone()}
                                                                                         </span>
+                                                                                        {next_submission_list.clone().map(|label| view! { <div>{label}</div> })}
                                                                                     }
                                                                                         .into_any()
                                                                                 }}
@@ -1796,15 +1819,26 @@ fn build_conf_items(
 
             let has_upcoming_deadline = !upcoming_deadlines.is_empty();
             let selected_deadline = upcoming_deadlines
-                .into_iter()
+                .iter()
                 .min_by(|left, right| left.0.cmp(&right.0))
-                .or(latest_deadline);
+                .or(latest_deadline.as_ref());
             if let Some((_, next_deadline, next_type, next_comment)) = selected_deadline {
                 deadline = next_deadline.clone();
-                deadline_type = next_type;
-                abstract_deadline = (next_type == 0).then_some(next_deadline);
-                comment = next_comment;
+                deadline_type = *next_type;
+                abstract_deadline = (*next_type == 0).then(|| next_deadline.clone());
+                comment = next_comment.clone();
             }
+            let next_submission = if deadline_type > 1 {
+                upcoming_deadlines
+                    .into_iter()
+                    .filter(|(_, _, kind, comment)| {
+                        *kind <= 1 && !is_commitment_round(comment.as_deref())
+                    })
+                    .min_by_key(|(instant, _, _, _)| *instant)
+                    .map(|(_, deadline, kind, _)| (kind, deadline))
+            } else {
+                None
+            };
 
             let category = categories
                 .iter()
@@ -1845,6 +1879,7 @@ fn build_conf_items(
                 abstract_deadline,
                 deadline,
                 deadline_type,
+                next_submission,
                 comment,
                 timezone: edition.timezone.clone(),
                 date: edition.date.clone(),
@@ -1945,6 +1980,12 @@ fn build_conf_items(
     }
 
     items
+}
+
+fn is_commitment_round(comment: Option<&str>) -> bool {
+    comment
+        .and_then(|comment| comment.split(';').next())
+        .is_some_and(|label| label.to_ascii_lowercase().contains("commitment"))
 }
 
 fn favorite_sort_group(status: &str, is_like: bool) -> u8 {
@@ -2338,7 +2379,6 @@ fn format_legacy_deadline_display(
     deadline: &str,
     timezone: &str,
     display_timezone: &str,
-    display_timezone_label: &str,
 ) -> String {
     let Some(origin_time) = parse_deadline_to_rfc3339(deadline, timezone)
         .and_then(|value| DateTime::parse_from_rfc3339(&value).ok())
@@ -2359,7 +2399,7 @@ fn format_legacy_deadline_display(
             _ => "th",
         },
     };
-    let local_timezone = match display_timezone_label {
+    let local_timezone = match display_timezone {
         "Asia/Shanghai" | "Asia/Chongqing" => "CST".to_string(),
         "UTC" | "Etc/UTC" | "Etc/GMT" => "UTC".to_string(),
         "" => format_utc_offset(selected_offset.local_minus_utc()),
@@ -2547,6 +2587,106 @@ mod historical_deadline_tests {
             assert_eq!(google.len(), 4);
             assert!(google.iter().all(|(label, _)| label.contains("Submission")));
         }
+    }
+
+    #[test]
+    fn next_submission_supplements_an_earlier_non_submission_milestone() {
+        for (reference, only, primary, supplemental) in [
+            ("2027-06-09T10:00:00Z", false, 3, Some((0, "2027-06-15 10:00:00"))),
+            ("2027-06-09T10:00:00Z", true, 0, None),
+            ("2027-06-10T10:00:00Z", false, 0, None),
+            ("2027-06-20T10:00:00Z", false, 2, None),
+            ("2027-07-01T08:00:00Z", false, 3, None),
+        ] {
+            let items = submission_items(submission_fixture(), reference, only);
+            assert_eq!(items[0].deadline_type, primary);
+            assert_eq!(
+                items[0].next_submission.as_ref()
+                    .map(|(kind, deadline)| (*kind, deadline.as_str())),
+                supplemental,
+            );
+        }
+    }
+
+    #[test]
+    fn next_submission_omits_naacl_arr_commitment_without_changing_primary() {
+        let mut conference = submission_fixture();
+        let edition = &mut conference.confs[0];
+        edition.timezone = "UTC-12".to_string();
+        edition.timeline = serde_json::from_value(serde_json::json!([
+            {"deadline": "2026-10-12 23:59:59", "rebuttal_deadline": "2026-11-30 23:59:59",
+             "comment": "ARR Submission"},
+            {"deadline": "2026-12-23 23:59:59", "decision_deadline": "2027-02-10 23:59:59",
+             "comment": "NAACL commitment after ARR meta-reviews; reviewed papers only"}
+        ])).unwrap();
+
+        let items = submission_items(conference.clone(), "2026-11-30T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 2);
+        assert_eq!(items[0].deadline, "2026-11-30 23:59:59");
+        assert!(items[0].next_submission.is_none());
+
+        let items = submission_items(conference, "2026-12-01T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 1);
+        assert_eq!(items[0].deadline, "2026-12-23 23:59:59");
+    }
+
+    #[test]
+    fn next_submission_keeps_fast_fall_deadline_during_spring_decision() {
+        let mut conference = submission_fixture();
+        let edition = &mut conference.confs[0];
+        edition.year = 2028;
+        edition.opening = None;
+        edition.timezone = "AoE".to_string();
+        edition.timeline = serde_json::from_value(serde_json::json!([
+            {"deadline": "2027-03-16 23:59:59", "rebuttal_deadline": "2027-05-19 23:59:59",
+             "decision_deadline": "2027-06-03 23:59:59", "comment": "Spring deadline; USENIX preliminary CFP"},
+            {"deadline": "2027-09-07 23:59:59", "rebuttal_deadline": "2027-11-17 23:59:59",
+             "decision_deadline": "2027-12-07 23:59:59", "comment": "Fall deadline; USENIX preliminary CFP"}
+        ])).unwrap();
+
+        let items = submission_items(conference, "2027-05-20T12:00:00Z", false);
+        assert_eq!(items[0].deadline_type, 3);
+        assert_eq!(items[0].deadline, "2027-06-03 23:59:59");
+        assert_eq!(
+            items[0].next_submission,
+            Some((1, "2027-09-07 23:59:59".to_string())),
+        );
+    }
+
+    #[test]
+    fn commitment_round_matches_labels_but_not_notes_about_other_deadlines() {
+        for comment in [
+            "ARR commitment; reviewed papers only",
+            "Commitment deadline for long research papers reviewed by ARR",
+            "Reviewed-paper commitment, round 1",
+            "Regular papers, ARR commitment",
+            "Conference COMMITMENT for reviewed papers",
+        ] {
+            assert!(is_commitment_round(Some(comment)), "{comment}");
+        }
+        for comment in [
+            "ARR Submission",
+            "Direct submissions; ARR commitment deadline: August 1, 2022, 23:59 UTC-12",
+        ] {
+            assert!(!is_commitment_round(Some(comment)), "{comment}");
+        }
+    }
+
+    #[test]
+    fn submission_date_uses_source_timezone_on_cards_and_selected_timezone_in_rows() {
+        let deadline = "2027-01-19 23:59:59";
+        assert_eq!(
+            format_deadline_display(deadline, "AoE"),
+            "23:59, Jan 19, 2027 (AoE)",
+        );
+        assert_eq!(
+            format_legacy_deadline_display(deadline, "AoE", "UTC"),
+            "Wed Jan 20th 2027 11:59:59 UTC (2027-01-19 23:59:59 UTC-12)",
+        );
+        assert_eq!(
+            format_legacy_deadline_display(deadline, "AoE", "Pacific/Honolulu"),
+            "Wed Jan 20th 2027 01:59:59 Pacific/Honolulu (2027-01-19 23:59:59 UTC-12)",
+        );
     }
 
     #[test]

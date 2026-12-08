@@ -1635,6 +1635,10 @@ a {
   white-space: nowrap;
 }
 
+.conference-list .conference-card-deadline .conference-card-next-submission {
+  white-space: normal;
+}
+
 .conference-list .conference-card-deadline a {
   color: var(--color-text-secondary) !important;
   font-size: 12px;
