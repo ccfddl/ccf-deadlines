@@ -67,10 +67,10 @@
       place: Hong Kong, China
     - year: 2027
       id: nossdav27
-      link: https://nossdav.org/
+      link: https://nossdav.org/2027/
       timeline:
         - deadline: '2027-01-11 23:59:59'
           decision_deadline: '2027-02-01 23:59:59'
       timezone: AoE
-      date: TBD
+      date: April 2, 2027
       place: Ghent, Belgium
