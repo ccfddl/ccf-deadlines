@@ -65,3 +65,12 @@
       timezone: AoE
       date: June 30 - July 2, 2026
       place: Istanbul, Türkiye
+    - year: 2027
+      id: iwqos27
+      link: https://iwqos2027.ieee-iwqos.org/
+      timeline:
+        - abstract_deadline: '2027-01-25 23:59:59'
+          deadline: '2027-02-01 23:59:59'
+      timezone: AoE
+      date: June 7-9, 2027
+      place: Atlanta, Georgia, United States
