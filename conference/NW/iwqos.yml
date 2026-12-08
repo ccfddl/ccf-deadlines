@@ -71,6 +71,7 @@
       timeline:
         - abstract_deadline: '2027-01-25 00:00:00'
           deadline: '2027-02-01 00:00:00'
+          decision_deadline: '2027-04-02 06:59:59'
       timezone: UTC-5
       date: June 7-9, 2027
       place: Atlanta, Georgia, United States
