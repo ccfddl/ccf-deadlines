@@ -1,0 +1,8 @@
+- title: TrustCom
+  accept_rates:
+    - year: 2012
+      submitted: 358
+      accepted: 100
+      str: 27.9%(100/358 12')
+      rate: 0.279329608938547
+      source: https://researchers.mq.edu.au/en/prizes/best-paper-award-efficient-contextual-transaction-trust-computati/
