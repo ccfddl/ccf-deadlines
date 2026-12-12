@@ -1,0 +1,8 @@
+- title: TrustCom
+  accept_rates:
+    - year: 2024
+      submitted: 555
+      accepted: 109
+      str: 19.6%(109/555 24')
+      rate: 0.196396396396396
+      source: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10945076
