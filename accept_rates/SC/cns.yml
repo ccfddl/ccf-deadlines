@@ -1,0 +1,8 @@
+- title: CNS
+  accept_rates:
+    - year: 2024
+      submitted: 119
+      accepted: 35
+      str: 29.4%(35/119 24')
+      rate: 0.29411764705882
+      source: https://www.tacc.tw/en/news/detail?id=33
