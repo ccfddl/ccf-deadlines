@@ -55,3 +55,11 @@
       timezone: AoE
       date: August 18-20, 2026
       place: Amsterdam, Netherlands (Hybrid)
+    - year: 2027
+      id: uai27
+      link: https://www.auai.org/uai2027/
+      timeline:
+        - deadline: TBD
+      timezone: AoE
+      date: August 17-19, 2027
+      place: Toronto, Canada
