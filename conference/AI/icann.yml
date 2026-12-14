@@ -60,7 +60,8 @@
       id: icann2027
       link: https://e-nns.org/icann2027/
       timeline:
-        - deadline: 'TBD'
+        - deadline: '2027-03-16 23:59:59'
+          decision_deadline: '2027-06-02 23:59:59'
       timezone: AoE
       date: August 24-27, 2027
       place: Linköping, Sweden
