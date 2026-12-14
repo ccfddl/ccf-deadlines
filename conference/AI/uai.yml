@@ -59,7 +59,9 @@
       id: uai27
       link: https://www.auai.org/uai2027/
       timeline:
-        - deadline: TBD
+        - deadline: '2027-02-26 23:59:59'
+          rebuttal_deadline: '2027-05-07 23:59:59'
+          decision_deadline: '2027-06-01 23:59:59'
       timezone: AoE
       date: August 17-19, 2027
       place: Toronto, Canada
