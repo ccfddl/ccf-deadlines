@@ -102,7 +102,10 @@
       id: ecmlpkdd2027
       link: https://ecmlpkdd.org/2027/
       timeline:
-        - deadline: TBD
+        - abstract_deadline: '2027-03-05 23:59:59'
+          deadline: '2027-03-12 23:59:59'
+          decision_deadline: '2027-05-26 23:59:59'
+          comment: Research track
       timezone: AoE
       date: August 30 - September 3, 2027
       place: Eindhoven, The Netherlands
