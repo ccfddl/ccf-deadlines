@@ -77,3 +77,19 @@
       timezone: AoE
       date: September 14-16, 2026
       place: Rome, Italy
+    - year: 2027
+      id: esorics27
+      link: https://www.esorics2027.org/
+      timeline:
+        # Source: https://www.esorics2027.org/call-for/papers
+        # Official submission deadlines are 11:59 PM AoE; normalized to end-of-minute per repository convention.
+        # Notification dates are date-only; 23:59:59 follows README defaults.
+        - deadline: '2027-01-08 23:59:59'
+          decision_deadline: '2027-03-10 23:59:59'
+          comment: Winter
+        - deadline: '2027-04-20 23:59:59'
+          decision_deadline: '2027-06-12 23:59:59'
+          comment: Spring
+      timezone: AoE
+      date: September 13-15, 2027
+      place: Vienna, Austria
