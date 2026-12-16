@@ -25,9 +25,12 @@
         - deadline: '2026-09-01 23:59:59'
           decision_deadline: '2026-10-01 23:59:59'
           comment: 'Round 1'
-        - deadline: '2026-12-15 23:59:59'
-          decision_deadline: '2027-01-15 23:59:59'
+        - deadline: '2026-12-01 23:59:59'
+          decision_deadline: '2027-01-05 23:59:59'
           comment: 'Round 2'
+        - deadline: '2027-01-15 23:59:59'
+          decision_deadline: '2027-02-15 23:59:59'
+          comment: 'Late Breaking Round'
       timezone: AoE
       date: April 15-16, 2027
       place: Amsterdam, Netherlands
