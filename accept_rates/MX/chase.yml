@@ -1,0 +1,9 @@
+- title: CHASE
+  accept_rates:
+    - year: 2026
+      submitted: 117
+      accepted: 24
+      str: 20.5%(24/117 26')
+      rate: 0.20512820512820
+      source: https://www.cs.fsu.edu/ieee-acm-chase-2026-best-paper-runner-up-award/
+      comment: 'IEEE/ACM CHASE 2026 received 117 submissions, of which 24 were accepted as regular papers.'
