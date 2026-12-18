@@ -102,3 +102,20 @@
       timezone: AoE
       date: June 13-18, 2027
       place: Huntington Beach, California, USA
+    - year: 2028
+      id: pods28
+      link: https://2028.sigmod.org/calls/pods-research/
+      timeline:
+        - abstract_deadline: '2027-05-26 23:59:59'
+          deadline: '2027-06-02 23:59:59'
+          rebuttal_deadline: '2027-07-29 23:59:59'
+          decision_deadline: '2027-09-01 23:59:59'
+          comment: 'First Submission Cycle'
+        - abstract_deadline: '2027-12-01 23:59:59'
+          deadline: '2027-12-08 23:59:59'
+          rebuttal_deadline: '2028-01-27 23:59:59'
+          decision_deadline: '2028-03-01 23:59:59'
+          comment: 'Second Submission Cycle'
+      timezone: AoE
+      date: June 17-23, 2028
+      place: Seoul, South Korea
