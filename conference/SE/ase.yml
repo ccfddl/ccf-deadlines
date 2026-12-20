@@ -60,3 +60,15 @@
       timezone: AoE
       date: October 13-15, 2026
       place: Munich, Germany
+    - year: 2027
+      id: ase27
+      link: https://conf.researchr.org/home/ase-2027
+      timeline:
+        - abstract_deadline: '2027-03-04 23:59:59'
+          deadline: '2027-03-10 23:59:59'
+          rebuttal_deadline: '2027-05-24 23:59:59'
+          decision_deadline: '2027-07-27 23:59:59'
+          comment: 'Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27.'
+      timezone: AoE
+      date: October 24-28, 2027
+      place: El Paso, Texas, USA
