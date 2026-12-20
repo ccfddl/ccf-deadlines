@@ -109,12 +109,15 @@
       timeline:
         - abstract_deadline: '2026-07-03 23:59:59'
           deadline: '2026-07-10 23:59:59'
+          decision_deadline: '2026-09-09 23:59:59'
           comment: 'summer round'
         - abstract_deadline: '2026-10-02 23:59:59'
           deadline: '2026-10-09 23:59:59'
+          decision_deadline: '2026-12-09 23:59:59'
           comment: 'fall round'
         - abstract_deadline: '2027-01-04 23:59:59'
           deadline: '2027-01-11 23:59:59'
+          decision_deadline: '2027-03-10 23:59:59'
           comment: 'winter round'
       timezone: AoE
       date: June 7-10, 2027
