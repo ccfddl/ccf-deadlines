@@ -65,7 +65,11 @@
       id: soups27
       link: https://www.usenix.org/conference/soups2027
       timeline:
-        - deadline: 'TBD'
+        - abstract_deadline: '2027-02-18 23:59:59'
+          deadline: '2027-02-25 23:59:59'
+          rebuttal_deadline: '2027-04-23 23:59:59'
+          decision_deadline: '2027-05-11 23:59:59'
+          comment: 'Mandatory paper registration requires title and abstract, not a PDF.'
       timezone: AoE
       date: August 8-10, 2027
       place: Denver, Colorado, USA
