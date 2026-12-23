@@ -53,6 +53,12 @@ English | [简体中文](https://translate.google.com/translate?sl=auto&tl=zh&u=
     <td align="center"><img src=".readme_assets/screenshot_windows_island.png" width="280px"/></td>
     <td align="center"><img src=".readme_assets/screenshot_macos_paper_countdown.png" width="280px"/></td>
   </tr>
+  <tr>
+    <td align="center"><b><a href="https://confmap.xiangzi34.com/">Conference Map</a><br></b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".readme_assets/screenshot_conference_map.jpg" width="280px"/></td>
+  </tr>
 </table>
 
 ## MCP
