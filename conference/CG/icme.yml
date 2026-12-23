@@ -59,7 +59,7 @@
       id: icme27
       link: https://2027.ieeeicme.org/
       timeline:
-        - deadline: '2026-12-30 23:59:59'
+        - deadline: '2027-01-10 23:59:59'
           rebuttal_deadline: '2027-03-04 23:59:59'
           decision_deadline: '2027-03-24 23:59:59'
       timezone: AoE
