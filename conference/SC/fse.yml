@@ -87,6 +87,8 @@
       link: https://fse.iacr.org/2027/
       timeline:
         - deadline: '2026-09-01 23:59:59'
+          rebuttal_deadline: '2026-10-08 23:59:59'
+          decision_deadline: '2026-11-01 23:59:59'
           comment: 'ToSC, Volume 2026, Issue 4 Submission deadline'
         - deadline: '2026-12-01 23:59:59'
           rebuttal_deadline: '2027-01-08 23:59:59'
