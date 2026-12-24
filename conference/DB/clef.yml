@@ -73,7 +73,8 @@
       id: clef27
       link: https://clef2027.clef-initiative.eu/
       timeline:
-        - deadline: TBD
+        - deadline: '2027-05-18 23:59:59'
+          decision_deadline: '2027-06-18 23:59:59'
       timezone: AoE
-      date: September 14-17, 2027
+      date: September 7-10, 2027
       place: Bucharest, Romania
