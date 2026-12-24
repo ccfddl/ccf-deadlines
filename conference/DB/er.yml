@@ -21,3 +21,11 @@
       # Source: https://www.er2026.org/schedule.html
       date: October 6-8, 2026
       place: St. John's, NL, Canada
+    - year: 2027
+      id: er27
+      link: https://er2027.dsi.uminho.pt/
+      timeline:
+        - deadline: TBD
+      timezone: AoE
+      date: October 19-22, 2027
+      place: Guimarães, Portugal
