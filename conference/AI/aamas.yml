@@ -3,7 +3,7 @@
   sub: AI
   rank:
     ccf: B
-    core: A*
+    core: A
     thcpl: B
   dblp: ifaamas
   confs:
