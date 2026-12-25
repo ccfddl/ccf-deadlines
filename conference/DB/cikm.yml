@@ -70,3 +70,11 @@
       timezone: AoE
       date: November 9-11, 2026
       place: Rome, Italy
+    - year: 2027
+      id: cikm27
+      link: https://cikm2027.org/
+      timeline:
+        - deadline: 'TBD'
+      timezone: AoE
+      date: November 1-5, 2027
+      place: International Convention Centre Sydney, Sydney, Australia
