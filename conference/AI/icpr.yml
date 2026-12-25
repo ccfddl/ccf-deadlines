@@ -51,3 +51,12 @@
       timezone: AoE
       date: October 4-6 and 14-15, 2027
       place: Online
+    - year: 2028
+      id: icpr28
+      link: https://icpr2028.org/
+      timeline:
+        - deadline: 'TBD'
+          comment: 'Preliminary CFP lists paper submission deadline as January 2028 (exact date TBD)'
+      timezone: AoE
+      date: August 20-24, 2028
+      place: Sydney, Australia
