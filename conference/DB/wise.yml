@@ -62,3 +62,11 @@
       timezone: AoE
       date: November 1-5, 2026
       place: Venice, Italy
+    - year: 2027
+      id: wise27
+      link: https://www.wise-conferences.org/2027/index.html
+      timeline:
+        - deadline: 'TBD'
+      timezone: AoE
+      date: November 1-5, 2027
+      place: Hangzhou, China
