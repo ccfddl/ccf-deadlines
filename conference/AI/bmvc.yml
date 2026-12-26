@@ -63,3 +63,11 @@
       timezone: AoE
       date: November 23-26, 2026
       place: Lancaster, UK
+    - year: 2027
+      id: bmvc27
+      link: https://bmvc2027.bmva.org/
+      timeline:
+        - deadline: 'TBD'
+      timezone: UTC+0
+      date: September 13-16, 2027
+      place: Bath, UK
