@@ -57,3 +57,12 @@
       timezone: UTC-12
       date: July 3 - 4, 2026
       place: San Diego, California, United States
+    - year: 2027
+      id: conll27
+      link: https://conll.org/
+      timeline:
+        - deadline: '2027-03-18 23:59:59'
+          decision_deadline: '2027-05-20 23:59:59'
+      timezone: UTC-12
+      date: August 18-19, 2027
+      place: Kyoto, Japan
