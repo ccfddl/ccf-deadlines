@@ -152,3 +152,11 @@
       timezone: PT
       date: August 23 - August 27, 2027
       place: Athens, Greece
+    - year: 2028
+      id: vldb28
+      link: https://www.vldb.org/2028/
+      timeline:
+        - deadline: 'TBD'
+      timezone: AoE
+      date: August 28 - September 1, 2028
+      place: Marrakech, Morocco
