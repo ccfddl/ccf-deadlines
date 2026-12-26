@@ -51,7 +51,7 @@
       place: Vienna, Austria
     - year: 2026
       id: conll26
-      link: https://www.conll.org/
+      link: https://www.conll.org/2026
       timeline:
         - deadline: '2026-02-19 23:59:59'
       timezone: UTC-12
@@ -59,7 +59,7 @@
       place: San Diego, California, United States
     - year: 2027
       id: conll27
-      link: https://conll.org/
+      link: https://www.conll.org/2027
       timeline:
         - deadline: '2027-03-18 23:59:59'
           decision_deadline: '2027-05-20 23:59:59'
