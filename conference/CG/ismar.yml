@@ -81,7 +81,9 @@
       id: ismar2027
       link: https://www.ieeeismar.net/2027/
       timeline:
-        - deadline: 'TBD'
+        - abstract_deadline: '2027-03-08 23:59:59'
+          deadline: '2027-03-15 23:59:59'
+          comment: 'Tentative deadlines'
       timezone: AoE
       date: October 11-15, 2027
       place: Kobe, Japan
