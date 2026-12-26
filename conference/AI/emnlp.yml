@@ -78,3 +78,12 @@
       timezone: UTC-12
       date: October 25-27, 2026
       place: Budapest, Hungary (Hybrid)
+    - year: 2027
+      id: emnlp27
+      link: https://2027.emnlp.org/
+      timeline:
+        - deadline: '2027-04-05 23:59:59'
+          comment: 'ARR Submission'
+      timezone: UTC-12
+      date: November 2-7, 2027
+      place: Barceló Maya Riviera, Mexico
