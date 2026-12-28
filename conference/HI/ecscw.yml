@@ -59,7 +59,9 @@
       id: ecscw27
       link: https://ecscw.eusset.eu/2027/
       timeline:
-        - deadline: TBD
+        - deadline: '2027-02-24 23:59:59'
+          decision_deadline: '2027-04-16 23:59:59'
+          comment: 'Conference papers'
       timezone: AoE
       date: July 5-9, 2027
       place: Limassol, Cyprus
