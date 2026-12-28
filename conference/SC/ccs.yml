@@ -92,9 +92,13 @@
       timeline:
         - abstract_deadline: '2027-01-11 23:59:59'
           deadline: '2027-01-15 23:59:59'
+          rebuttal_deadline: '2027-03-22 23:59:59'
+          decision_deadline: '2027-04-14 23:59:59'
           comment: Cycle 1
         - abstract_deadline: '2027-04-12 23:59:59'
           deadline: '2027-04-19 23:59:59'
+          rebuttal_deadline: '2027-06-28 23:59:59'
+          decision_deadline: '2027-07-14 23:59:59'
           comment: Cycle 2
       timezone: AoE
       date: October 11-15, 2027
