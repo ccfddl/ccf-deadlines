@@ -61,3 +61,13 @@
       timezone: AoE
       date: October 5-7, 2026
       place: Barcelona, Spain
+    - year: 2027
+      id: emsoft27
+      link: https://esweek.org/emsoft/
+      timeline:
+        - abstract_deadline: '2027-03-22 23:59:59'
+          deadline: '2027-03-29 23:59:59'
+          decision_deadline: '2027-07-16 23:59:59'
+      timezone: AoE
+      date: October 10-15, 2027
+      place: Long Beach, California, USA
