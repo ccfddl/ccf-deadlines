@@ -43,7 +43,8 @@
       id: ispa26
       link: https://ieee-ai-for-science.org/2026/ispa/
       timeline:
-        - deadline: '2026-09-30 23:59:59'
+        - deadline: '2026-10-15 23:59:59'
+          decision_deadline: '2026-11-10 23:59:59'
       timezone: AoE
-      date: December 27-30, 2026
+      date: December 27-31, 2026
       place: Kuala Lumpur, Malaysia
