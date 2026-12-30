@@ -61,3 +61,13 @@
       timezone: AoE
       date: October 11-16, 2026
       place: Grand Hyatt San Antonio Riverwalk, TX, USA
+    - year: 2027
+      id: itc2027
+      link: https://www.itctestweek.org/
+      timeline:
+        - abstract_deadline: '2027-03-05 23:59:59'
+          deadline: '2027-04-09 23:59:59'
+          decision_deadline: '2027-06-01 23:59:59'
+      timezone: AoE
+      date: October 10-15, 2027
+      place: Grand Hyatt San Antonio Riverwalk, TX, USA
