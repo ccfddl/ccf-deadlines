@@ -34,3 +34,14 @@
       timezone: AoE
       date: Jul 27-30, 2026
       place: TBD
+    - year: 2027
+      id: jcc2027
+      link: https://ieee-cisose-congress.org/2027/jcc/
+      timeline:
+        - abstract_deadline: '2027-01-25 23:59:59'
+          deadline: '2027-02-01 23:59:59'
+          decision_deadline: '2027-04-15 23:59:59'
+          comment: Regular research papers
+      timezone: AoE
+      date: June 8-11, 2027
+      place: Oxford Brookes University, Oxford, UK
