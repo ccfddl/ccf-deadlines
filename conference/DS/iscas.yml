@@ -63,6 +63,7 @@
       link: https://2027.ieee-iscas.org/
       timeline:
         - deadline: '2026-10-26 23:59:59'
+          decision_deadline: '2027-01-21 00:59:59'
       timezone: UTC-5
       date: June 6-9, 2027
       place: Bordeaux, France
