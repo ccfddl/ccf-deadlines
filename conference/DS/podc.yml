@@ -61,3 +61,12 @@
       timezone: AoE
       date: July 7-9, 2026
       place: Egham, England
+    - year: 2027
+      id: podc27
+      link: https://www.podc.org/podc2027/
+      timeline:
+        - abstract_deadline: '2027-02-02 23:59:59'
+          deadline: '2027-02-08 23:59:59'
+      timezone: AoE
+      date: June 21-25, 2027
+      place: Reykjavik University, Reykjavik, Iceland
