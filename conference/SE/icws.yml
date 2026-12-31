@@ -59,3 +59,12 @@
       timezone: AoE
       date: July 13-18, 2026
       place: Sydney, Australia
+    - year: 2027
+      id: icws27
+      link: https://services.conferences.computer.org/2027/icws-2027/
+      timeline:
+        - deadline: '2027-03-03 23:59:59'
+          decision_deadline: '2027-05-10 23:59:59'
+      timezone: AoE
+      date: July 5-9, 2027
+      place: Abu Dhabi, UAE
