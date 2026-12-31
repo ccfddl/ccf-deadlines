@@ -69,3 +69,11 @@
       timezone: AoE
       date: Oct 13-16, 2026
       place: Santa Clara University, CA, USA
+    - year: 2027
+      id: sec2027
+      link: https://www.acm-ieee-sec.org/2027/
+      timeline:
+        - deadline: TBD
+      timezone: AoE
+      date: TBD
+      place: Duke University, Durham, North Carolina, USA
