@@ -94,6 +94,7 @@
         - deadline: '2026-09-15 23:59:59'
           comment: 2nd Full-paper Deadline
         - deadline: '2027-01-15 23:59:59'
+          decision_deadline: '2027-03-15 23:59:59'
           comment: 3rd Full-paper Deadline
       timezone: AoE
       date: TBD
