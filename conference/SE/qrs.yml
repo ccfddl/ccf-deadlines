@@ -61,3 +61,13 @@
       timezone: AoE
       date: July 22-25, 2026
       place: University of Florence, Florence, Italy
+    - year: 2027
+      id: qrs27
+      link: https://qrs27.techconf.org/
+      timeline:
+        - abstract_deadline: '2027-04-06 23:59:59'
+          deadline: '2027-04-20 23:59:59'
+          decision_deadline: '2027-05-30 23:59:59'
+      timezone: AoE
+      date: July 20-22, 2027
+      place: Paris, France
