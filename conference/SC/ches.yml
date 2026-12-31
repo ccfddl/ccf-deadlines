@@ -105,10 +105,10 @@
           comment: Schedule for TCHES Volume 2027/1
         - deadline: '2026-10-15 23:59:59'
           comment: Schedule for TCHES Volume 2027/2
-        - deadline: '2027-01-15 23:59:59'
-          comment: Schedule for TCHES Volume 2027/3
-        - deadline: '2027-04-15 23:59:59'
-          comment: Schedule for TCHES Volume 2027/4
+        - deadline: '2027-02-15 23:59:59'
+          rebuttal_deadline: '2027-04-24 23:59:59'
+          decision_deadline: '2027-05-15 23:59:59'
+          comment: Schedule for TCHES Volume 2027/3 (final regular issue; Issue 4 submission cancelled; other dates tentative)
       timezone: AoE
       date: September 6 - 9, 2027
       place: Cancún, Mexico
