@@ -67,3 +67,16 @@
       timezone: AoE
       date: June 30 - July 2, 2026
       place: Saarbrücken, Germany
+    - year: 2027
+      id: wisec27
+      link: https://ntu-dtc.github.io/wisec2027/
+      timeline:
+        - deadline: '2026-11-30 23:59:59'
+          decision_deadline: '2027-01-11 23:59:59'
+          comment: Round 1
+        - deadline: '2027-02-15 23:59:59'
+          decision_deadline: '2027-04-12 23:59:59'
+          comment: Round 2
+      timezone: AoE
+      date: June 29 - July 2, 2027
+      place: Singapore
