@@ -32,12 +32,39 @@ def test_conference_names_and_editions(query, expected):
     assert [item["id"] for item in matches] == expected
 
 
-def test_exact_id_takes_precedence_over_a_matching_title():
+@pytest.mark.parametrize("query", [" FSE27 ", "FSE-27", "FSE 27", "FSE 2027"])
+def test_exact_id_takes_precedence_over_a_matching_title(query):
     results = [
         {"title": "FSE", "id": "fse27", "year": 2027},
         {"title": "FSE", "id": "iacr-fse27", "year": 2027},
     ]
-    assert filter_results(results, [" FSE27 "], None, None) == results[:1]
+    assert filter_results(results, [query], None, None) == results[:1]
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("AB-C27", ["ab-c27"]),
+        ("A-BC27", []),
+        ("ABC 27", []),
+        ("ABC 2027", []),
+        ("ABC", ["ab-c27"]),
+    ],
+)
+def test_colliding_ids_require_the_catalogue_spelling(query, expected):
+    results = [{"title": "ABC", "id": "ab-c27", "year": 2027}]
+    matches = filter_results(results, [query], None, None, edition_ids=["a-bc27"])
+    assert [item["id"] for item in matches] == expected
+
+
+def test_short_and_full_year_ids_can_belong_to_different_conferences():
+    results = [
+        {"title": "SEC", "id": "sec27", "year": 2027},
+        {"title": "SEC", "id": "sec2027", "year": 2027},
+    ]
+    assert filter_results(results, ["SEC 27"], None, None) == results[:1]
+    assert filter_results(results, ["SEC 2027"], None, None) == results[1:]
+    assert filter_results(results, ["SEC"], None, None) == results
 
 
 def test_multiple_editions_respect_subject_and_rank():

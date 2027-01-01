@@ -31,3 +31,11 @@ The eight-result Shanghai query fit in eight data rows. The CLI and feed suites 
 2027-01-01 21:18 UTC
 
 The plan was to show both terminal themes without shrinking the text. Both READMEs now use one vertically stacked preview of the same Shanghai query. Each half matches the corresponding terminal rendering pixel for pixel.
+
+## Conference ID matching
+
+2027-01-01 21:29 UTC
+
+The plan was to prevent a search for an expired edition from returning another conference with the same name. The CLI now checks ID spellings against the catalogue before it matches names. If several IDs share a normalized spelling, the query must identify one of them exactly.
+
+The CLI and feed suites passed with 135 tests and 19 subtests. The catalogue check found no false matches for 2,303 inactive edition IDs when queried with their original spelling or with punctuation and spacing changes.

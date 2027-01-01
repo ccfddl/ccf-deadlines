@@ -180,15 +180,26 @@ def test_pacific_offsets_change_at_the_correct_hour():
     assert (after - before).total_seconds() == 1
 
 
-def test_expired_id_does_not_match_another_conference_with_the_same_title(feed, capsys):
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("fse27", []),
+        ("FSE-27", []),
+        ("FSE 27", []),
+        ("FSE 2027", []),
+        ("FSE", ["iacr-fse27"]),
+        ("IACR FSE 27", ["iacr-fse27"]),
+    ],
+)
+def test_expired_id_does_not_match_another_conference_with_the_same_title(
+    feed, capsys, query, expected
+):
     expired = conference("FSE", "AoE", "2026-10-03 23:59:59")
     upcoming = conference("FSE", "AoE", "2027-04-01 23:59:59")
     upcoming["confs"][0]["id"] = "iacr-fse27"
     feed.return_value.content = json.dumps([expired, upcoming]).encode()
-    run_cli("--conf", "fse27", "--json")
-    assert json.loads(capsys.readouterr().out) == []
-    run_cli("--conf", "FSE", "--json")
-    assert json.loads(capsys.readouterr().out)[0]["id"] == "iacr-fse27"
+    run_cli("--conf", query, "--json")
+    assert [row["id"] for row in json.loads(capsys.readouterr().out)] == expected
 
 
 @pytest.mark.parametrize(

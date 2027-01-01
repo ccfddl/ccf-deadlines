@@ -44,12 +44,14 @@ ccfddl --conf IJCAI --tz Asia/Shanghai --details
 | `--details` | The terminal shows the full submission dates and website for each match. |
 | `--tz ZONE` or `--timezone ZONE` | The CLI converts each deadline to the requested zone. The terminal defaults to local time and shows the UTC offset. |
 | `--source-tz AoE PT` | The CLI matches the original labels. For example, `AoE` and `UTC-12` are separate labels with the same offset. |
-| `--conf ICML "USENIX Security"` | Names match across editions. An edition ID such as `icml27` selects just that edition. |
+| `--conf ICML "USENIX Security"` | Names match across editions. An edition ID selects only that edition, so an expired ID returns no results. |
 | `--sub AI NW` | The CLI matches either category. Run `ccfddl --list-categories` to see the available codes offline. |
 | `--rank A B` | The CLI matches either CCF rank. The code `N` selects unranked conferences. |
 | `--url URL` | The CLI reads a custom JSON or YAML list in the same format as the conference catalogue. |
 
 Both `--days` and `--limit` require positive integers. Without them, the CLI shows all matching upcoming editions. Values within a filter are alternatives, and separate filters must all match.
+
+The CLI checks edition IDs before conference names. For example, `--conf fse27`, `--conf FSE-27` and `--conf "FSE 27"` select the same edition. If two IDs differ only in punctuation or spacing, use the spelling from the catalogue.
 
 The following command finds deadlines labelled AoE and displays them in Shanghai time. Named zones such as `Europe/Berlin` use the daylight saving rules in effect at each deadline. The CLI also accepts fixed offsets such as `UTC+8` and interprets `PT` as US Pacific time.
 
