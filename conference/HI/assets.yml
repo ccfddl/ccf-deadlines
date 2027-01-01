@@ -55,3 +55,11 @@
       timezone: AoE
       date: October 25-28, 2026
       place: Porto, Portugal
+    - year: 2027
+      id: assets27
+      link: https://assets27.sigaccess.org/
+      timeline:
+        - deadline: TBD
+      timezone: AoE
+      date: October 24-27, 2027
+      place: Tokyo, Japan
