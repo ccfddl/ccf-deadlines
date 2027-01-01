@@ -5,15 +5,15 @@ migrated from the Rust/WASM frontend (src/components/conf.rs).
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass
 class Rank:
     """Conference ranking information."""
     ccf: str
-    core: Optional[str] = None
-    thcpl: Optional[str] = None
+    core: str | None = None
+    thcpl: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Rank":
@@ -36,10 +36,10 @@ class Rank:
 class Timeline:
     """Timeline entry for a conference deadline."""
     deadline: str
-    abstract_deadline: Optional[str] = None
-    rebuttal_deadline: Optional[str] = None
-    decision_deadline: Optional[str] = None
-    comment: Optional[str] = None
+    abstract_deadline: str | None = None
+    rebuttal_deadline: str | None = None
+    decision_deadline: str | None = None
+    comment: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Timeline":
@@ -175,7 +175,7 @@ SUB_TO_CATEGORY: dict[str, Category] = {cat.sub: cat for cat in CATEGORIES}
 VALID_SUBS: set[str] = {cat.sub for cat in CATEGORIES}
 
 
-def get_category_by_sub(sub: str) -> Optional[Category]:
+def get_category_by_sub(sub: str) -> Category | None:
     """Get category by sub code."""
     return SUB_TO_CATEGORY.get(sub)
 

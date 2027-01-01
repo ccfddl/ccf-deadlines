@@ -24,12 +24,12 @@ English | [简体中文](https://translate.google.com/translate?sl=auto&tl=zh&u=
 ### Extensions
 <table>
   <tr>
-    <td align="center"><b><a href="https://github.com/ccfddl/ccf-deadlines/tree/main/extensions/cli">PyCli Tool</a><br></b></td>
+    <td align="center"><b><a href="extensions/cli/readme.md">Python CLI</a><br></b></td>
     <td align="center"><b><a href="https://www.raycast.com/ViGeng/ccfddl?via=ViGeng">Raycast Extension</a><br></b></td>
     <td align="center"><b><a href="https://github.com/superpung/swiftbar-ccfddl/">SwiftBar Plugin</a><br></b></td>
   </tr>
   <tr>
-    <td align="center"><img src=".readme_assets/screenshot_pycli.png" width="280px"/></td>
+    <td align="center"><a href=".readme_assets/screenshot_pycli.png"><img src=".readme_assets/screenshot_pycli.png" alt="The Python CLI shows the same deadlines in light and dark terminal themes. Open the full-size preview." width="280px"/></a></td>
     <td align="center"><img src=".readme_assets/screenshot_raycast.png" width="280px"/></td>
     <td align="center"><img src="https://raw.githubusercontent.com/superpung/swiftbar-ccfddl/refs/heads/main/docs/preview.png" width="280px"/></td>
   </tr>
@@ -60,6 +60,15 @@ English | [简体中文](https://translate.google.com/translate?sl=auto&tl=zh&u=
     <td align="center"><img src=".readme_assets/screenshot_conference_map.jpg" width="280px"/></td>
   </tr>
 </table>
+
+## Terminal queries
+
+The [Python CLI](extensions/cli/readme.md) shows what is due next for each conference, how much time remains and the exact deadline in your local time zone. Add `--details` to see both submission dates and the conference website. From the repository root, run these commands in a Python 3.10+ virtual environment to see up to five editions with deadlines in the next 30 days.
+
+```bash
+python -m pip install ./extensions/cli
+ccfddl --days 30 --limit 5
+```
 
 ## MCP
 

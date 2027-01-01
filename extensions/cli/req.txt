@@ -1,4 +1,5 @@
 tabulate
 pyyaml
 requests
-termcolor
+termcolor>=2.3
+tzdata

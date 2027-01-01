@@ -1,11 +1,12 @@
-import yaml
+import json
 import re
 import uuid
-import json
 from collections import defaultdict
-from itertools import combinations
 from datetime import date, datetime, timedelta, timezone
+from itertools import combinations
 from pathlib import Path
+
+import yaml
 from icalendar import Calendar, Event, Timezone, TimezoneStandard
 
 
@@ -75,8 +76,13 @@ def create_vtimezone(tz: timezone) -> Timezone:
 
 
 def convert_to_ical(
-    file_paths: list[str], output_path: str, lang: str = "en", SUB_MAPPING={}
+    file_paths: list[str],
+    output_path: str,
+    lang: str = "en",
+    SUB_MAPPING: dict[str, str] | None = None,
 ):
+    if SUB_MAPPING is None:
+        SUB_MAPPING = {}
     cal = Calendar()
     cal.add("prodid", "-//会议截止日历//ccfddl.com//")
     cal.add("version", "2.0")
@@ -280,6 +286,7 @@ def write_deadline_events_index(calendar_path: str, output_path: str):
             }
         )
     events.sort(key=lambda item: (item["deadline_at"], item["id"], item["uid"]))
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     Path(output_path).write_text(
         json.dumps(events, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
     )
@@ -324,11 +331,12 @@ def reverse_index(file_paths: list[str], subs: list[str]):
 
 if __name__ == "__main__":
     import argparse
-    from xlin import ls, element_mapping
 
     parser = argparse.ArgumentParser(description="Generate conference calendar feeds")
     parser.add_argument("--output-dir", type=Path, default=Path("."))
     output_dir = parser.parse_args().output_dir
+    from xlin import element_mapping, ls
+
     output_dir.mkdir(parents=True, exist_ok=True)
     SUB_MAPPING = load_mapping("conference/types.yml")
     paths = ls("conference", filter=lambda f: f.suffix == ".yml" and f.name != "types.yml")
@@ -339,14 +347,16 @@ if __name__ == "__main__":
             write_deadline_events_index(
                 str(output_dir / "deadlines_en.ics"), "public/conference/deadline_events.json"
             )
-        f = lambda key: (
-            len(index[key]) > 0,
+
+        def write_variant(key, lang=lang):
             convert_to_ical(
                 index[key],
                 str(output_dir / f"deadlines_{lang}_{key.replace('*', 'star')}.ics"),
                 lang,
                 SUB_MAPPING,
-            ),
-        )
-        element_mapping(index.keys(), f, thread_pool_size=8)
+            )
+            # xlin expects a success flag and a result from each worker.
+            return True, None
+
+        element_mapping(index.keys(), write_variant, thread_pool_size=8)
     print("转换完成")

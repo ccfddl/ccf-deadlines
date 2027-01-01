@@ -1,15 +1,13 @@
-import pytest
-
 from ccfddl.models import (
-    Rank,
-    Timeline,
-    ConferenceYear,
-    Conference,
-    Category,
     CATEGORIES,
     VALID_SUBS,
-    get_category_by_sub,
+    Category,
+    Conference,
+    ConferenceYear,
+    Rank,
+    Timeline,
     get_all_subs,
+    get_category_by_sub,
     is_valid_sub,
 )
 

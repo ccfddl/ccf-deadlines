@@ -2,9 +2,12 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from urllib.parse import quote, urlparse
 
-from convert_to_ical import load_mapping, get_timezone, reverse_index
-
 import yaml
+
+if __package__:
+    from .convert_to_ical import get_timezone, load_mapping, reverse_index
+else:
+    from convert_to_ical import get_timezone, load_mapping, reverse_index
 
 
 ATOM_NAMESPACE = "http://www.w3.org/2005/Atom"
@@ -15,9 +18,11 @@ def convert_to_rss(
     file_paths: list[str],
     output_path: str,
     lang: str = "en",
-    SUB_MAPPING={},
+    SUB_MAPPING: dict[str, str] | None = None,
     feed_url: str | None = None,
 ):
+    if SUB_MAPPING is None:
+        SUB_MAPPING = {}
     if feed_url:
         parsed = urlparse(feed_url)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
@@ -209,12 +214,13 @@ def convert_to_rss(
 if __name__ == "__main__":
     import argparse
     from pathlib import Path
-    from xlin import ls, element_mapping
 
     parser = argparse.ArgumentParser(description="Generate conference RSS feeds")
     parser.add_argument("--output-dir", type=Path, default=Path("."))
     parser.add_argument("--feed-base-url", help="Published directory URL for RSS self links")
     args = parser.parse_args()
+    from xlin import element_mapping, ls
+
     if args.feed_base_url:
         parsed = urlparse(args.feed_base_url)
         if (parsed.scheme not in ("http", "https") or not parsed.netloc
@@ -233,13 +239,15 @@ if __name__ == "__main__":
 
     for lang in ["zh", "en"]:
         write_feed(paths, f"deadlines_{lang}.xml", lang)
-        f = lambda key: (
-            len(index[key]) > 0,
+
+        def write_variant(key, lang=lang):
             write_feed(
                 index[key],
                 f"deadlines_{lang}_{key.replace('*', 'star')}.xml",
                 lang,
-            ),
-        )
-        element_mapping(index.keys(), f, thread_pool_size=8)
+            )
+            # xlin expects a success flag and a result from each worker.
+            return True, None
+
+        element_mapping(index.keys(), write_variant, thread_pool_size=8)
     print("RSS feed generation complete")
