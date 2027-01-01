@@ -6,8 +6,9 @@ and conference data processing.
 
 import re
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from itertools import combinations
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -29,18 +30,6 @@ def load_mapping(path: str = "conference/types.yml") -> dict[str, str]:
     for types_data in types:
         sub_mapping[types_data["sub"]] = types_data["name"]
     return sub_mapping
-
-
-def nth_sunday(year: int, month: int, n: int) -> date:
-    """Return the nth Sunday of the given month."""
-    first = date(year, month, 1)
-    # date.weekday(): Monday=0 ... Sunday=6
-    return first + timedelta(days=(6 - first.weekday()) % 7 + 7 * (n - 1))
-
-
-def is_us_dst(day: date) -> bool:
-    """US daylight saving time: 2nd Sunday of March to 1st Sunday of November."""
-    return nth_sunday(day.year, 3, 2) <= day < nth_sunday(day.year, 11, 1)
 
 
 def get_timezone(tz_str: str, on_date: date | None = None) -> timezone:
@@ -68,9 +57,17 @@ def get_timezone(tz_str: str, on_date: date | None = None) -> timezone:
     if tz_str == "UTC":
         return timezone.utc
     if tz_str == "PT":
-        if on_date is not None and is_us_dst(on_date):
-            return timezone(timedelta(hours=-7))
-        return timezone(timedelta(hours=-8))
+        if on_date is None:
+            return timezone(timedelta(hours=-8))
+        # A date alone uses the afternoon offset. Deadlines use their exact time.
+        local = (
+            on_date
+            if isinstance(on_date, datetime)
+            else datetime.combine(on_date, time(12))
+        )
+        pacific_offset = ZoneInfo("America/Los_Angeles").utcoffset(local)
+        assert pacific_offset is not None
+        return timezone(pacific_offset)
     match = re.match(r"UTC([+-])(\d{1,2})$", tz_str)
     if not match:
         raise ValueError(f"Invalid timezone format: {tz_str}")
@@ -96,7 +93,7 @@ def parse_datetime_with_tz(
         ValueError: If datetime or timezone format is invalid
     """
     dt = datetime.strptime(dt_str, format_str)
-    tz = get_timezone(tz_str, dt.date())
+    tz = get_timezone(tz_str, dt)
     return dt.replace(tzinfo=tz)
 
 

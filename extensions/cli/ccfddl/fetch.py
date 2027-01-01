@@ -4,8 +4,11 @@ This module handles fetching conference data from remote sources
 and processing deadlines.
 """
 
+import json
 import sys
+from collections.abc import Iterable
 from datetime import datetime
+from typing import Any
 
 import requests
 import yaml
@@ -13,28 +16,36 @@ import yaml
 from ccfddl.models import Conference, get_category_by_sub
 from ccfddl.utils import parse_datetime_with_tz
 
+DEFAULT_URL = "https://ccfddl.com/conference/allconf.json"
+
 
 def extract_alpha_id(with_digits: str) -> str:
     """Extract alphabetic characters from string, converted to lowercase."""
     return "".join(char for char in with_digits.lower() if char.isalpha())
 
 
-def fetch_conferences(url: str) -> list[Conference]:
-    """Fetch and parse conference data from URL."""
+def fetch_conferences(url: str = DEFAULT_URL) -> list[Conference]:
+    """Fetch the complete conference list from a JSON or YAML feed."""
     try:
         response = requests.get(url, timeout=30, allow_redirects=True)
         response.raise_for_status()
-        content = response.content
-        data = yaml.safe_load(content)
-        if data is None:
-            print("Warning: No data returned from URL", file=sys.stderr)
-            return []
-        return [Conference.from_dict(item) for item in data]
     except requests.RequestException as e:
         print(f"Error fetching data: {e}", file=sys.stderr)
         sys.exit(1)
-    except yaml.YAMLError as e:
-        print(f"Error parsing YAML: {e}", file=sys.stderr)
+
+    try:
+        try:
+            data = json.loads(response.content)
+        except json.JSONDecodeError:
+            data = yaml.safe_load(response.content)
+        if not isinstance(data, list) or not all(
+            isinstance(item, dict) and isinstance(item.get("confs"), list)
+            for item in data
+        ):
+            raise ValueError("Expected a list of conferences with a 'confs' array.")
+        return [Conference.from_dict(item) for item in data]
+    except (yaml.YAMLError, ValueError, TypeError, AttributeError) as e:
+        print(f"Error parsing conference data: {e}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -45,17 +56,18 @@ def _parse_upcoming(
     if not raw_deadline or raw_deadline == "TBD":
         return None
     try:
-        dt = parse_datetime_with_tz(raw_deadline, timezone_str)
-        return dt if dt >= now else None
+        # YAML can decode an unquoted timestamp as a datetime.
+        dt = parse_datetime_with_tz(str(raw_deadline), timezone_str)
+        return dt if dt > now else None
     except ValueError:
         return None
 
 
 def process_conference_deadlines(
     conferences: list[Conference], now: datetime
-) -> list[dict[str, any]]:
+) -> list[dict[str, Any]]:
     """Process conferences and extract upcoming deadlines."""
-    results = []
+    results: list[dict[str, Any]] = []
 
     for conf in conferences:
         base_info = {
@@ -76,9 +88,7 @@ def process_conference_deadlines(
                 cur_abs = _parse_upcoming(
                     timeline.abstract_deadline, conf_year.timezone, now
                 )
-                cur_ddl = _parse_upcoming(
-                    timeline.deadline, conf_year.timezone, now
-                )
+                cur_ddl = _parse_upcoming(timeline.deadline, conf_year.timezone, now)
 
                 candidates = [d for d in (cur_abs, cur_ddl) if d is not None]
                 if not candidates:
@@ -113,7 +123,7 @@ def process_conference_deadlines(
                     "next_deadline": best_next,
                     "comment": best_comment,
                     "timezone": conf_year.timezone,
-                    "date": conf_year.date,
+                    "date": str(conf_year.date),
                     "place": conf_year.place,
                     "subname": category.name if category else conf.sub,
                     "subname_en": category.name_en if category else conf.sub,
@@ -124,66 +134,58 @@ def process_conference_deadlines(
     return results
 
 
-def _partition_conf_filters(
-    conf_filter: list[str],
-    results: list[dict[str, any]],
-) -> tuple[set[str], set[str], set[str]]:
-    """Partition --conf tokens into exact IDs vs. title/alpha fallback sets."""
-    available_ids = {item["id"].strip().lower() for item in results}
-    exact_ids: set[str] = set()
-    titles: set[str] = set()
-    alphas: set[str] = set()
-    for token in conf_filter:
-        normalized = token.strip().lower()
-        if not normalized:
-            continue
-        if normalized in available_ids:
-            exact_ids.add(normalized)
-        else:
-            titles.add(normalized)
-            if alpha := extract_alpha_id(token):
-                alphas.add(alpha)
-    return exact_ids, titles, alphas
+def _conf_key(value: str) -> str:
+    return "".join(char for char in value.lower() if char.isalnum())
 
 
 def _matches_conf(
-    item: dict[str, any],
+    item: dict[str, Any],
     exact_ids: set[str],
-    titles: set[str],
-    alphas: set[str],
+    aliases: set[str],
 ) -> bool:
-    """Return whether a conference item matches any partitioned --conf filter."""
     if item["id"].strip().lower() in exact_ids:
         return True
-    if item["title"].strip().lower() in titles:
-        return True
-    if not alphas:
+    if not aliases:
         return False
-    return (
-        extract_alpha_id(item["id"]) in alphas
-        or extract_alpha_id(item["title"]) in alphas
-    )
+
+    # Only the edition suffix is optional. Names like 3DV retain their digits.
+    year = str(item["year"])
+    short_year = year[-2:]
+    conf_id = _conf_key(item["id"])
+    suffix = year if conf_id.endswith(year) else short_year
+    for name in (conf_id.removesuffix(suffix), _conf_key(item["title"])):
+        if name in aliases or extract_alpha_id(name) in aliases:
+            return True
+        if name + year in aliases or name + short_year in aliases:
+            return True
+    return False
 
 
 def filter_results(
-    results: list[dict[str, any]],
+    results: list[dict[str, Any]],
     conf_filter: list[str] | None,
     sub_filter: list[str] | None,
     rank_filter: list[str] | None,
-) -> list[dict[str, any]]:
+    *,
+    edition_ids: Iterable[str] = (),
+) -> list[dict[str, Any]]:
     """Apply filters to results."""
     filtered = []
 
-    exact_ids, titles, alphas = (
-        _partition_conf_filters(conf_filter, results)
-        if conf_filter
-        else (set(), set(), set())
-    )
+    if conf_filter:
+        tokens = {token.strip().lower() for token in conf_filter if token.strip()}
+        exact_ids = tokens.intersection(item["id"].strip().lower() for item in results)
+        # An expired ID must not resolve to a different conference with the same title.
+        exact_ids.update(
+            tokens.intersection(key.strip().lower() for key in edition_ids)
+        )
+        aliases = {_conf_key(token) for token in tokens - exact_ids}
+        aliases.discard("")
     sub_filter_lower = [f.lower() for f in sub_filter] if sub_filter else None
     rank_filter_lower = [f.lower() for f in rank_filter] if rank_filter else None
 
     for item in results:
-        if conf_filter and not _matches_conf(item, exact_ids, titles, alphas):
+        if conf_filter and not _matches_conf(item, exact_ids, aliases):
             continue
         if sub_filter_lower and extract_alpha_id(item["sub"]) not in sub_filter_lower:
             continue

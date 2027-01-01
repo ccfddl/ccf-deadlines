@@ -1,5 +1,6 @@
+from datetime import date, timedelta, timezone
+
 import pytest
-from datetime import date, datetime, timedelta, timezone
 
 from ccfddl.utils import get_timezone, load_mapping, reverse_index
 

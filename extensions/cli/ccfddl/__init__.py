@@ -3,46 +3,62 @@
 __version__ = "0.2.0"
 __author__ = "0x4f5da2"
 
-from ccfddl.utils import load_mapping, get_timezone, reverse_index, format_duration, parse_datetime_with_tz
+from ccfddl.fetch import (
+    extract_alpha_id,
+    fetch_conferences,
+    filter_results,
+    process_conference_deadlines,
+)
 from ccfddl.models import (
-    Conference,
-    ConferenceYear,
-    Timeline,
-    Rank,
-    Category,
     CATEGORIES,
     VALID_SUBS,
-    get_category_by_sub,
+    Category,
+    Conference,
+    ConferenceYear,
+    Rank,
+    Timeline,
     get_all_subs,
+    get_category_by_sub,
     is_valid_sub,
 )
-from ccfddl.fetch import fetch_conferences, process_conference_deadlines, filter_results, extract_alpha_id
-from ccfddl.output import output_table, output_json, list_categories, format_colored_duration
+from ccfddl.output import (
+    format_colored_duration,
+    list_categories,
+    output_json,
+    output_table,
+)
+from ccfddl.utils import (
+    format_duration,
+    get_timezone,
+    load_mapping,
+    parse_datetime_with_tz,
+    reverse_index,
+)
 
 __all__ = [
-    "__version__",
-    "__author__",
-    "load_mapping",
-    "get_timezone",
-    "reverse_index",
-    "format_duration",
-    "parse_datetime_with_tz",
-    "Conference",
-    "ConferenceYear",
-    "Timeline",
-    "Rank",
-    "Category",
     "CATEGORIES",
     "VALID_SUBS",
-    "get_category_by_sub",
-    "get_all_subs",
-    "is_valid_sub",
-    "fetch_conferences",
-    "process_conference_deadlines",
-    "filter_results",
+    "Category",
+    "Conference",
+    "ConferenceYear",
+    "Rank",
+    "Timeline",
+    "__author__",
+    "__version__",
     "extract_alpha_id",
-    "output_table",
-    "output_json",
-    "list_categories",
+    "fetch_conferences",
+    "filter_results",
     "format_colored_duration",
+    "format_duration",
+    "get_all_subs",
+    "get_category_by_sub",
+    "get_timezone",
+    "is_valid_sub",
+    "list_categories",
+    "load_mapping",
+    "output_json",
+    "output_table",
+    "parse_datetime_with_tz",
+    "process_conference_deadlines",
+    "reverse_index",
 ]

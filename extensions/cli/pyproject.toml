@@ -16,7 +16,8 @@ dependencies = [
     "tabulate",
     "pyyaml",
     "requests",
-    "termcolor",
+    "termcolor>=2.3",
+    "tzdata",
     "icalendar",
     "xlin",
 ]
@@ -26,6 +27,10 @@ dev = [
     "mypy",
     "pytest>=7.0",
     "pytest-cov",
+    "ruff",
+    "types-PyYAML",
+    "types-requests",
+    "types-tabulate",
 ]
 
 [project.scripts]
@@ -33,6 +38,7 @@ ccfddl = "ccfddl.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
+exclude = ["ccfddl.tests*"]
 
 [tool.pytest.ini_options]
 testpaths = ["ccfddl/tests"]

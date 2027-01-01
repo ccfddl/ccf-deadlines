@@ -1,8 +1,9 @@
-import pytest
-from datetime import datetime, timezone, timedelta
-from unittest.mock import patch, MagicMock
+from datetime import datetime, timedelta, timezone
+from unittest.mock import MagicMock, patch
 
-from ccfddl.__main__ import parse_args, main
+import pytest
+
+from ccfddl.__main__ import main, parse_args
 from ccfddl.fetch import (
     extract_alpha_id,
     filter_results,
@@ -124,7 +125,7 @@ class TestMain:
     @patch("ccfddl.fetch.requests.get")
     def test_main_basic(self, mock_get):
         mock_response = MagicMock()
-        mock_response.content = """
+        mock_response.content = b"""
 - title: CVPR
   description: Test Conference
   sub: AI
@@ -140,7 +141,7 @@ class TestMain:
       timezone: UTC+0
       date: June 2030
       place: Test City
-""".encode("utf-8")
+"""
         mock_response.raise_for_status = MagicMock()
         mock_get.return_value = mock_response
 
@@ -259,8 +260,8 @@ class TestProcessConferenceDeadlines:
 
         output_table(results, ref_date)
         table_output = "".join(str(call) for call in mock_print.call_args_list)
-        assert "Abs DDL" in table_output
-        assert "DDL" in table_output
+        assert "Abstract" in table_output
+        assert "Paper" in table_output
         assert "74 days" in table_output
         assert "81 days" in table_output
 
